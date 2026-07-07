@@ -7,6 +7,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url:"mysql://root:2828@127.0.0.1:3306/booking",
+    url:env("DATABASE_URL"),
   },
 })

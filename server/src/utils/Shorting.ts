@@ -1,5 +1,8 @@
-export default interface Shorting{
-    newDate:Date,
-    direction:Direction;
+export interface Shorting {
+  newDate: Date;
+  direction: Direction;
 }
-enum Direction{BEGINNIG,ENDING}
+export enum Direction {
+  BEGINNIG ,
+  ENDING 
+}

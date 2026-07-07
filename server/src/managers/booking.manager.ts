@@ -1,25 +1,19 @@
+import Booking from "../utils/Booking.ts";
+import { getBooking, patchBooking, createBooking, getBookings } from "../repositories/booking.repository.ts";
+import { Shorting } from "../utils/Shorting.ts";
 
-import {Booking} from '../utils'
-import {getBooking,patchBooking, createBooking,getBookings } from '../repositories/booking.repository.ts'
+export const getBookingsM = async (): Promise<Array<Booking>> => {
+  return getBookings();
+};
 
-@Route("bookings")
-@Tags("Booking")
-export default class BookingController {
- 
-  public async getBookings(bookingDeatails:bookingDeatails): Promise<Array<Booking>> {
-    return getBookings(bookingDeatils)
-  }
+export const createBookingM = async (booking: Booking): Promise<Booking> => {
+  return createBooking(booking);
+};
 
-  public async createBooking( booking: Booking): Promise<Booking> {
-    return createBooking(booking)
-  }
+export const getBookingM = async (date: string): Promise<Booking | null> => {
+  return getBooking(new Date(date));
+};
 
- 
-  public async getBooking( date: Date): Promise<Booking | null> {
-    return getBooking(Date(date))
-  }
-
-   public async PatchBooking(@body() shorting: Shorting): Promise<Booking > {
-    return patchBooking(shorting)
-  }
-}
+export const patchBookingM = async (id: number, shorting: Shorting): Promise<Booking> => {
+  return patchBooking(id, shorting);
+};

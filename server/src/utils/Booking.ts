@@ -2,5 +2,7 @@ export default interface Booking {
   id: number;
   roomId: number;
   custumerId: number;
-  startdate: Date;
+  workerId: number;
+  startDate: Date;
+  endDate: Date;
 }

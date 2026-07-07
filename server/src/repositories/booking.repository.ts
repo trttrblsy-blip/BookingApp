@@ -1,8 +1,7 @@
-
-import { PrismaClient } from '../../prisma/generated/client.ts';
-import Booking from '../utils/Booking.ts'
-import BookingDetails from '../utils/BookingDetails.ts';  
-import Shorting from '../utils/Shorting.ts';
+import { PrismaClient } from "../../generated/prisma/client.ts";
+import Booking from "../utils/Booking.ts";
+import { BookingDTO } from "../utils/BookingDTO.ts";
+import { Direction, Shorting } from "../utils/Shorting.ts";
 import { PrismaPlanetScale } from "@prisma/adapter-planetscale";
 import { fetch as undiciFetch } from "undici"; // Only for Node.js <18
 
@@ -12,27 +11,34 @@ const adapter = new PrismaPlanetScale({
 });
 const prisma = new PrismaClient({ adapter });
 
+export const getBookings = async (): Promise<Array<Booking>> => {
+  return await prisma.booking.findMany();
+};
 
-@Route("bookings")
-@Tags("Booking")
-export default class BookingController {
- 
-  public async getBookings(bookingDeatails:BookingDetails): Promise<Array<Booking>> {
-  return  await prisma.booking.findMany({
-      include:{bookingDeatails}
-    })
-  }
+export const createBooking = async (booking: Booking): Promise<Booking> => {
+  return await prisma.booking.create({ data: { ...booking } });
+};
 
-  public async createBooking( booking: Booking): Promise<Booking> {
-    //return createBooking(booking)
-  }
+export const getBooking = async (date: Date): Promise<Booking | null> => {
+  return await prisma.booking.findFirst({
+    where: {
+     AND:{startDate:{gte:date},endDate:{lte:date}}}
+    },
+  );
+};
 
- 
-  public async getBooking( date: Date): Promise<Booking | null> {
-    //return getBooking(Date(date))
-  }
+export const patchBooking = async (id: number, shorting: Shorting): Promise<Booking> => {
+  switch (shorting.direction) {
+    case Direction.BEGINNIG:
+      return await prisma.booking.update({
+        where: { id: id },
+        data: { startDate: shorting.newDate },
+      });
 
-   public async PatchBooking(@body() shorting: Shorting): Promise<Booking > {
-    //return patchBooking(shorting)
+    case Direction.ENDING:
+      return await prisma.booking.update({
+        where: { id: id },
+        data: { endDate: shorting.newDate },
+      });
   }
-}
+};

@@ -45,7 +45,8 @@ export type BookingMinAggregateOutputType = {
   roomId: number | null
   custumerId: number | null
   workerId: number | null
-  startdate: Date | null
+  startDate: Date | null
+  endDate: Date | null
 }
 
 export type BookingMaxAggregateOutputType = {
@@ -53,7 +54,8 @@ export type BookingMaxAggregateOutputType = {
   roomId: number | null
   custumerId: number | null
   workerId: number | null
-  startdate: Date | null
+  startDate: Date | null
+  endDate: Date | null
 }
 
 export type BookingCountAggregateOutputType = {
@@ -61,7 +63,8 @@ export type BookingCountAggregateOutputType = {
   roomId: number
   custumerId: number
   workerId: number
-  startdate: number
+  startDate: number
+  endDate: number
   _all: number
 }
 
@@ -85,7 +88,8 @@ export type BookingMinAggregateInputType = {
   roomId?: true
   custumerId?: true
   workerId?: true
-  startdate?: true
+  startDate?: true
+  endDate?: true
 }
 
 export type BookingMaxAggregateInputType = {
@@ -93,7 +97,8 @@ export type BookingMaxAggregateInputType = {
   roomId?: true
   custumerId?: true
   workerId?: true
-  startdate?: true
+  startDate?: true
+  endDate?: true
 }
 
 export type BookingCountAggregateInputType = {
@@ -101,7 +106,8 @@ export type BookingCountAggregateInputType = {
   roomId?: true
   custumerId?: true
   workerId?: true
-  startdate?: true
+  startDate?: true
+  endDate?: true
   _all?: true
 }
 
@@ -196,7 +202,8 @@ export type BookingGroupByOutputType = {
   roomId: number
   custumerId: number
   workerId: number
-  startdate: Date
+  startDate: Date
+  endDate: Date
   _count: BookingCountAggregateOutputType | null
   _avg: BookingAvgAggregateOutputType | null
   _sum: BookingSumAggregateOutputType | null
@@ -227,7 +234,8 @@ export type BookingWhereInput = {
   roomId?: Prisma.IntFilter<"Booking"> | number
   custumerId?: Prisma.IntFilter<"Booking"> | number
   workerId?: Prisma.IntFilter<"Booking"> | number
-  startdate?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  startDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  endDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   worker?: Prisma.XOR<Prisma.WorkerScalarRelationFilter, Prisma.WorkerWhereInput>
   room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
@@ -238,7 +246,8 @@ export type BookingOrderByWithRelationInput = {
   roomId?: Prisma.SortOrder
   custumerId?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
-  startdate?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   person?: Prisma.PersonOrderByWithRelationInput
   worker?: Prisma.WorkerOrderByWithRelationInput
   room?: Prisma.RoomOrderByWithRelationInput
@@ -252,7 +261,8 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   roomId?: Prisma.IntFilter<"Booking"> | number
   custumerId?: Prisma.IntFilter<"Booking"> | number
   workerId?: Prisma.IntFilter<"Booking"> | number
-  startdate?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  startDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  endDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   worker?: Prisma.XOR<Prisma.WorkerScalarRelationFilter, Prisma.WorkerWhereInput>
   room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
@@ -263,7 +273,8 @@ export type BookingOrderByWithAggregationInput = {
   roomId?: Prisma.SortOrder
   custumerId?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
-  startdate?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   _count?: Prisma.BookingCountOrderByAggregateInput
   _avg?: Prisma.BookingAvgOrderByAggregateInput
   _max?: Prisma.BookingMaxOrderByAggregateInput
@@ -279,11 +290,13 @@ export type BookingScalarWhereWithAggregatesInput = {
   roomId?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   custumerId?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   workerId?: Prisma.IntWithAggregatesFilter<"Booking"> | number
-  startdate?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
+  startDate?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
+  endDate?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
 }
 
 export type BookingCreateInput = {
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
   person: Prisma.PersonCreateNestedOneWithoutBookingInput
   worker: Prisma.WorkerCreateNestedOneWithoutBookingsInput
   room: Prisma.RoomCreateNestedOneWithoutBookingInput
@@ -294,11 +307,13 @@ export type BookingUncheckedCreateInput = {
   roomId: number
   custumerId: number
   workerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingUpdateInput = {
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutBookingNestedInput
   worker?: Prisma.WorkerUpdateOneRequiredWithoutBookingsNestedInput
   room?: Prisma.RoomUpdateOneRequiredWithoutBookingNestedInput
@@ -309,7 +324,8 @@ export type BookingUncheckedUpdateInput = {
   roomId?: Prisma.IntFieldUpdateOperationsInput | number
   custumerId?: Prisma.IntFieldUpdateOperationsInput | number
   workerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingCreateManyInput = {
@@ -317,11 +333,13 @@ export type BookingCreateManyInput = {
   roomId: number
   custumerId: number
   workerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingUpdateManyMutationInput = {
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingUncheckedUpdateManyInput = {
@@ -329,7 +347,8 @@ export type BookingUncheckedUpdateManyInput = {
   roomId?: Prisma.IntFieldUpdateOperationsInput | number
   custumerId?: Prisma.IntFieldUpdateOperationsInput | number
   workerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingCountOrderByAggregateInput = {
@@ -337,7 +356,8 @@ export type BookingCountOrderByAggregateInput = {
   roomId?: Prisma.SortOrder
   custumerId?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
-  startdate?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
 }
 
 export type BookingAvgOrderByAggregateInput = {
@@ -352,7 +372,8 @@ export type BookingMaxOrderByAggregateInput = {
   roomId?: Prisma.SortOrder
   custumerId?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
-  startdate?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
 }
 
 export type BookingMinOrderByAggregateInput = {
@@ -360,7 +381,8 @@ export type BookingMinOrderByAggregateInput = {
   roomId?: Prisma.SortOrder
   custumerId?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
-  startdate?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
 }
 
 export type BookingSumOrderByAggregateInput = {
@@ -519,7 +541,8 @@ export type BookingUncheckedUpdateManyWithoutWorkerNestedInput = {
 }
 
 export type BookingCreateWithoutPersonInput = {
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
   worker: Prisma.WorkerCreateNestedOneWithoutBookingsInput
   room: Prisma.RoomCreateNestedOneWithoutBookingInput
 }
@@ -528,7 +551,8 @@ export type BookingUncheckedCreateWithoutPersonInput = {
   id?: number
   roomId: number
   workerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingCreateOrConnectWithoutPersonInput = {
@@ -565,11 +589,13 @@ export type BookingScalarWhereInput = {
   roomId?: Prisma.IntFilter<"Booking"> | number
   custumerId?: Prisma.IntFilter<"Booking"> | number
   workerId?: Prisma.IntFilter<"Booking"> | number
-  startdate?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  startDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  endDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
 }
 
 export type BookingCreateWithoutRoomInput = {
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
   person: Prisma.PersonCreateNestedOneWithoutBookingInput
   worker: Prisma.WorkerCreateNestedOneWithoutBookingsInput
 }
@@ -578,7 +604,8 @@ export type BookingUncheckedCreateWithoutRoomInput = {
   id?: number
   custumerId: number
   workerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingCreateOrConnectWithoutRoomInput = {
@@ -608,7 +635,8 @@ export type BookingUpdateManyWithWhereWithoutRoomInput = {
 }
 
 export type BookingCreateWithoutWorkerInput = {
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
   person: Prisma.PersonCreateNestedOneWithoutBookingInput
   room: Prisma.RoomCreateNestedOneWithoutBookingInput
 }
@@ -617,7 +645,8 @@ export type BookingUncheckedCreateWithoutWorkerInput = {
   id?: number
   roomId: number
   custumerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingCreateOrConnectWithoutWorkerInput = {
@@ -650,11 +679,13 @@ export type BookingCreateManyPersonInput = {
   id?: number
   roomId: number
   workerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingUpdateWithoutPersonInput = {
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   worker?: Prisma.WorkerUpdateOneRequiredWithoutBookingsNestedInput
   room?: Prisma.RoomUpdateOneRequiredWithoutBookingNestedInput
 }
@@ -663,25 +694,29 @@ export type BookingUncheckedUpdateWithoutPersonInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   roomId?: Prisma.IntFieldUpdateOperationsInput | number
   workerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingUncheckedUpdateManyWithoutPersonInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   roomId?: Prisma.IntFieldUpdateOperationsInput | number
   workerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingCreateManyRoomInput = {
   id?: number
   custumerId: number
   workerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingUpdateWithoutRoomInput = {
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutBookingNestedInput
   worker?: Prisma.WorkerUpdateOneRequiredWithoutBookingsNestedInput
 }
@@ -690,25 +725,29 @@ export type BookingUncheckedUpdateWithoutRoomInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   custumerId?: Prisma.IntFieldUpdateOperationsInput | number
   workerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingUncheckedUpdateManyWithoutRoomInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   custumerId?: Prisma.IntFieldUpdateOperationsInput | number
   workerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingCreateManyWorkerInput = {
   id?: number
   roomId: number
   custumerId: number
-  startdate: Date | string
+  startDate: Date | string
+  endDate: Date | string
 }
 
 export type BookingUpdateWithoutWorkerInput = {
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutBookingNestedInput
   room?: Prisma.RoomUpdateOneRequiredWithoutBookingNestedInput
 }
@@ -717,14 +756,16 @@ export type BookingUncheckedUpdateWithoutWorkerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   roomId?: Prisma.IntFieldUpdateOperationsInput | number
   custumerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookingUncheckedUpdateManyWithoutWorkerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   roomId?: Prisma.IntFieldUpdateOperationsInput | number
   custumerId?: Prisma.IntFieldUpdateOperationsInput | number
-  startdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -734,7 +775,8 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   roomId?: boolean
   custumerId?: boolean
   workerId?: boolean
-  startdate?: boolean
+  startDate?: boolean
+  endDate?: boolean
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   worker?: boolean | Prisma.WorkerDefaultArgs<ExtArgs>
   room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
@@ -747,10 +789,11 @@ export type BookingSelectScalar = {
   roomId?: boolean
   custumerId?: boolean
   workerId?: boolean
-  startdate?: boolean
+  startDate?: boolean
+  endDate?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roomId" | "custumerId" | "workerId" | "startdate", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roomId" | "custumerId" | "workerId" | "startDate" | "endDate", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   worker?: boolean | Prisma.WorkerDefaultArgs<ExtArgs>
@@ -769,7 +812,8 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     roomId: number
     custumerId: number
     workerId: number
-    startdate: Date
+    startDate: Date
+    endDate: Date
   }, ExtArgs["result"]["booking"]>
   composites: {}
 }
@@ -1146,7 +1190,8 @@ export interface BookingFieldRefs {
   readonly roomId: Prisma.FieldRef<"Booking", 'Int'>
   readonly custumerId: Prisma.FieldRef<"Booking", 'Int'>
   readonly workerId: Prisma.FieldRef<"Booking", 'Int'>
-  readonly startdate: Prisma.FieldRef<"Booking", 'DateTime'>
+  readonly startDate: Prisma.FieldRef<"Booking", 'DateTime'>
+  readonly endDate: Prisma.FieldRef<"Booking", 'DateTime'>
 }
     
 

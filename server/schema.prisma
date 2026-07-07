@@ -14,7 +14,8 @@ model Booking {
   roomId     Int
   custumerId Int
   workerId   Int
-  startdate  DateTime
+  startDate  DateTime
+  endDate  DateTime
   person     Person   @relation(fields: [custumerId], references: [id], map: "Booking_custumerId_fkey")
   worker     Worker   @relation(fields: [workerId], references: [personId], map: "Booking_workerId_fkey")
   room       Room     @relation(fields: [roomId], references: [id], map: "Booking_roomId_fkey")

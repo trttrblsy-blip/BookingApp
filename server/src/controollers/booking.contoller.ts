@@ -1,27 +1,16 @@
-import { Get, Route, Tags,  Post, Body, Path } from "tsoa";
-import {Booking} from '../utils'
-import {getBooking,patchBooking, createBooking,getBookings } from '../managers/booking.manager.ts'
+import express from "express";
+import { getBookingsM, patchBookingM, getBookingM } from "../managers/booking.manager";
 
-@Route("bookings")
-@Tags("Booking")
-export default class BookingController {
-  @Get("/")
-  public async getBookings(@Body() body:bookingDeatils): Promise<Array<Booking>> {
-    return getBookings(bookingDeatils)
-  }
+export const getBookings = async (req: any, res: any) => {
+  const response = await getBookingsM();
+  return res.send(response);
+};
 
-  @Post("/")
-  public async createBooking(@Body() booking: Booking): Promise<Booking> {
-    return createBooking(booking)
-  }
-
-  @Get("/")
-  public async getBooking(@Body() date: Date): Promise<Booking | null> {
-    return getBooking(Date(date))
-  }
-
-  @Patch("/")
-   public async PatchBooking(@body() shorting: Shorting): Promise<Booking > {
-    return patchBooking(shorting)
-  }
-}
+export const patchBooking = async (req: any, res: any) => {
+  const response = await patchBookingM(req.params.id, req.bady);
+  return res.send(response);
+};
+export const getBooking = async (req: any, res: any) => {
+  const response = await getBookingM(req.params.date);
+  return res.send(response);
+};

@@ -78,7 +78,8 @@ export const BookingScalarFieldEnum = {
   roomId: 'roomId',
   custumerId: 'custumerId',
   workerId: 'workerId',
-  startdate: 'startdate'
+  startDate: 'startDate',
+  endDate: 'endDate'
 } as const
 
 export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
