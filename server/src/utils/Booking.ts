@@ -6,3 +6,4 @@ export default interface Booking {
   startDate: Date;
   endDate: Date;
 }
+

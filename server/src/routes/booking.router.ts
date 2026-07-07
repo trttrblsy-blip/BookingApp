@@ -1,6 +1,5 @@
 import express from "express";
-import {getBookings, patchBooking} from "../controollers/booking.contoller"
-import { getBooking } from "../repositories/booking.repository";
+import {getBookings, patchBooking,getBooking} from "../controollers/booking.contoller"
 
 const router = express.Router();
 
