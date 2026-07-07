@@ -19,7 +19,7 @@ export default class BookingController {
  
   public async getBookings(bookingDeatails:BookingDetails): Promise<Array<Booking>> {
   return  await prisma.booking.findMany({
-      include:{bookingDeatails}
+      include:{bookingDeatails.}
     })
   }
 
